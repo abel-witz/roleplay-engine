@@ -1,5 +1,5 @@
 build:
-	g++ -std=c++17 -Wall ./src/*.cpp -lm -o app
+	g++ -pthread -o app src/glad.c src/*.cpp src/game/*.cpp src/input/*.cpp src/graphics/*.cpp -Iinclude -lglfw -lGL
 
 run:
 	./app

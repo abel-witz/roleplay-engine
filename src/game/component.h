@@ -1,0 +1,52 @@
+#ifndef COMPONENT_H
+#define COMPONENT_H
+
+#include <string>
+#include "glm/glm.hpp"
+
+class Component {
+public:
+    virtual ~Component() = default;
+    virtual const char* GetType() const = 0;
+
+    friend class Game;
+};
+
+class C_Transform : public Component {
+public:
+    glm::vec3 position;
+    glm::vec3 rotation;
+    glm::vec3 scale;
+
+    C_Transform(glm::vec3 pos = glm::vec3(0.0f), glm::vec3 rot = glm::vec3(0.0f), glm::vec3 scl = glm::vec3(1.0f));
+    ~C_Transform() override = default;
+    const char* GetType() const override;
+    friend class Game;
+};
+
+class C_Mesh : public Component {
+private:
+    std::string oldMeshPath = "";
+
+public:
+    std::string meshPath = "";
+    
+    C_Mesh(const std::string& path);
+    ~C_Mesh() override = default;
+    const char* GetType() const override;
+    friend class Game;
+};
+
+class C_Camera : public Component {
+public:
+    glm::vec3 position;
+    glm::vec3 direction;
+    float fov;
+
+    C_Camera(glm::vec3 pos = glm::vec3(0.0f), glm::vec3 dir = glm::vec3(0.0f, 0.0f, -1.0f), float fov = 45.0f);
+    ~C_Camera() override = default;
+    const char* GetType() const override;
+    friend class Game;
+};
+
+#endif

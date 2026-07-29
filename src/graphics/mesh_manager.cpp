@@ -5,7 +5,6 @@
 std::map<std::string, unsigned int> MeshManager::meshCounters;
 std::map<std::string, MeshManager::MeshData> MeshManager::meshes;
 
-
 void MeshManager::LoadMeshInstance(const char* path) {
     // Implementation for loading mesh instance
     if (meshes.find(path) != meshes.end()) {
@@ -56,8 +55,11 @@ void MeshManager::LoadMeshInstance(const char* path) {
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
 
-    meshes[path] = {meshId, static_cast<unsigned int>(vertexData.size() / 5)};
-    meshCounters[path]++;
+    meshes[path] = MeshData();
+    meshes[path].vao = meshId;
+    meshes[path].vbo = vbo;
+    meshes[path].numVertices = static_cast<unsigned int>(vertexData.size() / 5);
+    meshCounters[path] = 1;
 }
 
 MeshManager::MeshData* MeshManager::GetMeshData(const char* path) {
@@ -71,6 +73,7 @@ void MeshManager::UnloadMeshInstance(const char* path) {
     meshCounters[path]--;
     if (meshCounters[path] <= 0) {
         glDeleteVertexArrays(1, &meshes[path].vao);
+        glDeleteBuffers(1, &meshes[path].vbo);
         meshes.erase(path);
         meshCounters.erase(path);
     }

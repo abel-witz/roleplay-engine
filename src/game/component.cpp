@@ -17,3 +17,9 @@ C_Camera::C_Camera(glm::vec3 pos, glm::vec3 dir, float fov) : position(pos), dir
 const char* C_Camera::GetType() const {
     return "Camera";
 }
+
+C_Texture::C_Texture(const std::string& path) : texturePath(path) {}
+
+const char* C_Texture::GetType() const {
+    return "Texture";
+}

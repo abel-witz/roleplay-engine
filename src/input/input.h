@@ -12,8 +12,8 @@ public:
     };
 
 private:
-    float lastMouseX;
-    float lastMouseY;
+    float oldMouseX;
+    float oldMouseY;
     float mouseX;
     float mouseY;
     float scrollOffsetX;
@@ -21,9 +21,14 @@ private:
     KeyState keyStates[GLFW_KEY_LAST + 1];
 
 public:
+    bool IsKeyHeld(int key);
     void SetMousePosition(float x, float y);
+    void GetMousePosition(float& x, float& y);
+    void GetMouseOffset(float& deltaX, float& deltaY);
     void SetScrollOffset(float x, float y);
     void UpdateKey(int key, bool held);
+
+    void Update();
 };
 
 #endif

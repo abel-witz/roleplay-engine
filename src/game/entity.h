@@ -19,7 +19,7 @@ public:
     uint32_t GetId() const;
     std::string GetTag() const;
     Component* GetComponent(std::string type);
-    void AttachComponent(std::string type, Component* comp);
+    void AttachComponent(Component* comp);
 
     friend class EntityManager;
 };

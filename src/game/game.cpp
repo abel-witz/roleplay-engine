@@ -4,14 +4,24 @@
 #include "../graphics/mesh_manager.h"
 #include "glm/gtc/matrix_transform.hpp"
 #include <glm/gtc/type_ptr.hpp>
+#include "../graphics/texture_manager.h"
 #include <iostream>
 
 Game::Game() {
     currentScene = new Scene();
+    currentScene->data = &data;
 }
 
 Game::~Game() {
     delete currentScene;
+}
+
+void Game::Update() {
+    if (currentScene) {
+        currentScene->Update();
+    }
+
+    data.input.Update();
 }
 
 void Game::Draw() {
@@ -32,6 +42,17 @@ void Game::Draw() {
             C_Mesh* mesh = static_cast<C_Mesh*>(entity->GetComponent("Mesh"));
 
             if (transform && mesh) {
+                C_Texture* texture = static_cast<C_Texture*>(entity->GetComponent("Texture"));
+
+                if (texture) {
+                    if (texture->texturePath != texture->oldTexturePath) {
+                        TextureManager::LoadTextureInstance(texture->texturePath.c_str());
+                        texture->oldTexturePath = texture->texturePath;
+                    }
+
+                    glBindTexture(GL_TEXTURE_2D, TextureManager::GetTextureId(texture->texturePath.c_str()));
+                }
+
                 if (mesh->meshPath != mesh->oldMeshPath) {
                     MeshManager::LoadMeshInstance(mesh->meshPath.c_str());
                     mesh->oldMeshPath = mesh->meshPath;
@@ -47,10 +68,15 @@ void Game::Draw() {
                     model = glm::rotate(model, glm::radians(transform->rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
                     model = glm::scale(model, transform->scale);
 
-                    glm::mat4 view = glm::lookAt(cam->position, cam->position + cam->direction, glm::vec3(0.0f, 1.0f, 0.0f));
+                    glm::vec3 front;
+                    front.x = cos(cam->direction.x) * cos(cam->direction.y);
+                    front.y = sin(cam->direction.y);
+                    front.z = sin(cam->direction.x) * cos(cam->direction.y);
+                    front = glm::normalize(front);
+                    glm::mat4 view = glm::lookAt(cam->position, cam->position + front, glm::vec3(0.0f, 1.0f, 0.0f));
 
                     glm::mat4 projection;
-                    projection = glm::perspective(cam->fov, 800.0f / 600.0f, 0.1f, 100.0f);
+                    projection = glm::perspective(cam->fov, 1920.0f / 1080.0f, 0.1f, 100.0f);
 
                     unsigned int modelLoc = glGetUniformLocation(shader->ID, "model");
                     glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));

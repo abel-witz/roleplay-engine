@@ -6,9 +6,14 @@
 
 class MeshManager {
 public:
-    struct MeshData {
+    class MeshData {
+    public:
         unsigned int vao;
         unsigned int numVertices;
+    
+        friend class MeshManager;
+    private:
+        unsigned int vbo;
     };
 
 private:

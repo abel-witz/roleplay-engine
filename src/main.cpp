@@ -16,7 +16,7 @@ int main(void) {
         return -1;
     }
 
-    GLFWwindow* window = glfwCreateWindow(800, 600, "Roleplay Engine", NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(1920, 1080, "Roleplay Engine", NULL, NULL);
     if (!window) {
         std::cerr << "Failed to create GLFW window" << std::endl;
         glfwTerminate();
@@ -31,12 +31,14 @@ int main(void) {
         return -1;
     }
     
-    glViewport(0, 0, 800, 600);
+    glViewport(0, 0, 1920, 1080);
     glfwMakeContextCurrent(window);
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwSetCursorPosCallback(window, mouse_callback);
     glfwSetScrollCallback(window, scroll_callback);
     glEnable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    glDepthFunc(GL_LESS);
 
     Shader shader("./assets/shaders/vertex_shader.glsl", "./assets/shaders/fragment_shader.glsl");
     game.SetShader(&shader);
@@ -47,6 +49,7 @@ int main(void) {
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+        game.Update();
         shader.use();
         game.Draw();
 
@@ -59,17 +62,17 @@ int main(void) {
 }
 
 void mouse_callback(GLFWwindow* window, double xpos, double ypos) {
-    game.input.SetMousePosition(xpos, ypos);
+    game.GetInput().SetMousePosition(xpos, ypos);
 }
 
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset) {
-    game.input.SetScrollOffset(xoffset, yoffset);
+    game.GetInput().SetScrollOffset(xoffset, yoffset);
 }
 
 void process_input(GLFWwindow* window) {
     for (int key = 0; key <= GLFW_KEY_LAST; ++key) {
         int state = glfwGetKey(window, key);
         bool held = (state == GLFW_PRESS || state == GLFW_REPEAT);
-        game.input.UpdateKey(key, held);
+        game.GetInput().UpdateKey(key, held);
     }
 }

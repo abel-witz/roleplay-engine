@@ -24,6 +24,6 @@ Component* Entity::GetComponent(std::string type) {
     return components.at(type);
 }
 
-void Entity::AttachComponent(std::string type, Component* comp) {
-    components[type] = comp;
+void Entity::AttachComponent(Component* comp) {
+    components[comp->GetType()] = comp;
 }

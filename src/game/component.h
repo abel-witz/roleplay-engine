@@ -37,6 +37,19 @@ public:
     friend class Game;
 };
 
+class C_Texture : public Component {
+private:
+    std::string oldTexturePath = "";
+
+public:
+    std::string texturePath = "";
+    
+    C_Texture(const std::string& path);
+    ~C_Texture() override = default;
+    const char* GetType() const override;
+    friend class Game;
+};
+
 class C_Camera : public Component {
 public:
     glm::vec3 position;

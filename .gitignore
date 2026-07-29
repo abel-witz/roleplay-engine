@@ -1,5 +1,5 @@
-assets/models/*
-assets/textures/*
+assets/models/
+assets/textures/
 .vscode/
 _deps/
 CMakeFiles/

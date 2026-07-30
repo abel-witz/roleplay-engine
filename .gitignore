@@ -1,0 +1,9 @@
+client/assets/models/
+client/assets/textures/
+.vscode/
+client/_deps/
+client/CMakeFiles/
+client/app
+client/cmake_install.cmake
+client/CMakeCache.txt
+client/compile_commands.json

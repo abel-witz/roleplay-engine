@@ -1,6 +1,6 @@
 #include "mesh_manager.h"
 #include <glad/glad.h>
-#include "obj_loader.h"
+#include "../util/obj_loader.h"
 
 std::map<std::string, unsigned int> MeshManager::meshCounters;
 std::map<std::string, MeshManager::MeshData> MeshManager::meshes;

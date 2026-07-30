@@ -24,7 +24,7 @@ int main(void) {
         return -1;
     }
 
-    GLFWwindow* window = glfwCreateWindow(1920, 1080, "Roleplay Engine", NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(1920, 1200, "Roleplay Engine", NULL, NULL);
     if (!window) {
         std::cerr << "Failed to create GLFW window" << std::endl;
         glfwTerminate();
@@ -39,7 +39,7 @@ int main(void) {
         return -1;
     }
     
-    glViewport(0, 0, 1920, 1080);
+    glViewport(0, 0, 1920, 1200);
     glfwMakeContextCurrent(window);
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwSetCursorPosCallback(window, mouse_callback);

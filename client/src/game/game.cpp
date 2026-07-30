@@ -5,7 +5,7 @@
 #include "glm/gtc/matrix_transform.hpp"
 #include <glm/gtc/type_ptr.hpp>
 #include "../graphics/texture_manager.h"
-#include "../graphics/obj_loader.h"
+#include "../util/obj_loader.h"
 #include <iostream>
 
 Game::Game() {

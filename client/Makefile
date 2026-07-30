@@ -381,30 +381,6 @@ src/graphics/mesh_manager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/src/graphics/mesh_manager.cpp.s
 .PHONY : src/graphics/mesh_manager.cpp.s
 
-src/graphics/obj_loader.o: src/graphics/obj_loader.cpp.o
-.PHONY : src/graphics/obj_loader.o
-
-# target to build an object file
-src/graphics/obj_loader.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/src/graphics/obj_loader.cpp.o
-.PHONY : src/graphics/obj_loader.cpp.o
-
-src/graphics/obj_loader.i: src/graphics/obj_loader.cpp.i
-.PHONY : src/graphics/obj_loader.i
-
-# target to preprocess a source file
-src/graphics/obj_loader.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/src/graphics/obj_loader.cpp.i
-.PHONY : src/graphics/obj_loader.cpp.i
-
-src/graphics/obj_loader.s: src/graphics/obj_loader.cpp.s
-.PHONY : src/graphics/obj_loader.s
-
-# target to generate assembly for a file
-src/graphics/obj_loader.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/src/graphics/obj_loader.cpp.s
-.PHONY : src/graphics/obj_loader.cpp.s
-
 src/graphics/shader.o: src/graphics/shader.cpp.o
 .PHONY : src/graphics/shader.o
 
@@ -525,6 +501,30 @@ src/stb_image.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/src/stb_image.cpp.s
 .PHONY : src/stb_image.cpp.s
 
+src/util/obj_loader.o: src/util/obj_loader.cpp.o
+.PHONY : src/util/obj_loader.o
+
+# target to build an object file
+src/util/obj_loader.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/src/util/obj_loader.cpp.o
+.PHONY : src/util/obj_loader.cpp.o
+
+src/util/obj_loader.i: src/util/obj_loader.cpp.i
+.PHONY : src/util/obj_loader.i
+
+# target to preprocess a source file
+src/util/obj_loader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/src/util/obj_loader.cpp.i
+.PHONY : src/util/obj_loader.cpp.i
+
+src/util/obj_loader.s: src/util/obj_loader.cpp.s
+.PHONY : src/util/obj_loader.s
+
+# target to generate assembly for a file
+src/util/obj_loader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/src/util/obj_loader.cpp.s
+.PHONY : src/util/obj_loader.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -562,9 +562,6 @@ help:
 	@echo "... src/graphics/mesh_manager.o"
 	@echo "... src/graphics/mesh_manager.i"
 	@echo "... src/graphics/mesh_manager.s"
-	@echo "... src/graphics/obj_loader.o"
-	@echo "... src/graphics/obj_loader.i"
-	@echo "... src/graphics/obj_loader.s"
 	@echo "... src/graphics/shader.o"
 	@echo "... src/graphics/shader.i"
 	@echo "... src/graphics/shader.s"
@@ -580,6 +577,9 @@ help:
 	@echo "... src/stb_image.o"
 	@echo "... src/stb_image.i"
 	@echo "... src/stb_image.s"
+	@echo "... src/util/obj_loader.o"
+	@echo "... src/util/obj_loader.i"
+	@echo "... src/util/obj_loader.s"
 .PHONY : help
 
 

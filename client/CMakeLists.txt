@@ -33,6 +33,7 @@ file(GLOB APP_SOURCES
     "${CMAKE_SOURCE_DIR}/src/game/*.cpp"
     "${CMAKE_SOURCE_DIR}/src/input/*.cpp"
     "${CMAKE_SOURCE_DIR}/src/graphics/*.cpp"
+    "${CMAKE_SOURCE_DIR}/src/util/*.cpp"
 )
 
 add_executable(my_app ${APP_SOURCES})

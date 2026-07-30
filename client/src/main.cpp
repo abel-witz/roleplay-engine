@@ -1,3 +1,4 @@
+#include <enet/enet.h>
 #include <glad/glad.h>
 #include <iostream>
 #include "game/game.h"
@@ -11,6 +12,13 @@ void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
 void process_input(GLFWwindow* window);
 
 int main(void) {
+    if (enet_initialize () != 0)
+    {
+        fprintf (stderr, "An error occurred while initializing ENet.\n");
+        return EXIT_FAILURE;
+    }
+    atexit (enet_deinitialize);
+
     if (!glfwInit()) {
         std::cerr << "Failed to initialize GLFW" << std::endl;
         return -1;

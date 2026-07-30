@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Dependencies
 # ---------------------------------------------------------------------------
 include(FetchContent)
+
 FetchContent_Declare(
     box3d
     GIT_REPOSITORY https://github.com/erincatto/box3d.git
@@ -19,15 +20,16 @@ find_package(Threads REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(OpenGL REQUIRED)
 
+# ENet installed on the system
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(ENET REQUIRED libenet)
+
 # ---------------------------------------------------------------------------
 # Sources
-# Mirrors: g++ -pthread -o app src/glad.c src/*.cpp src/box3d/*.c
-#          src/game/*.cpp src/input/*.cpp src/graphics/*.cpp
 # ---------------------------------------------------------------------------
 file(GLOB APP_SOURCES
     "${CMAKE_SOURCE_DIR}/src/glad.c"
     "${CMAKE_SOURCE_DIR}/src/*.cpp"
-    "${CMAKE_SOURCE_DIR}/src/box3d/*.c"
     "${CMAKE_SOURCE_DIR}/src/game/*.cpp"
     "${CMAKE_SOURCE_DIR}/src/input/*.cpp"
     "${CMAKE_SOURCE_DIR}/src/graphics/*.cpp"
@@ -35,31 +37,35 @@ file(GLOB APP_SOURCES
 
 add_executable(my_app ${APP_SOURCES})
 
-# Output binary named "app" to match the original `run: ./app` target
+# Output binary named "app"
 set_target_properties(my_app PROPERTIES OUTPUT_NAME app)
 
 # ---------------------------------------------------------------------------
 # Include directories
-# Mirrors: -Iinclude -Iinclude/box3d
 # ---------------------------------------------------------------------------
 target_include_directories(my_app PRIVATE
     "${CMAKE_SOURCE_DIR}/include"
     "${CMAKE_SOURCE_DIR}/include/box3d"
+    ${ENET_INCLUDE_DIRS}
 )
 
 # ---------------------------------------------------------------------------
 # Link libraries
-# Mirrors: -pthread -lglfw -lGL, plus the fetched box3d target
 # ---------------------------------------------------------------------------
+target_link_directories(my_app PRIVATE
+    ${ENET_LIBRARY_DIRS}
+)
+
 target_link_libraries(my_app PRIVATE
     box3d::box3d
     glfw
     OpenGL::GL
     Threads::Threads
+    ${ENET_LIBRARIES}
 )
 
 # ---------------------------------------------------------------------------
-# Convenience targets (mirrors `run:` and `clean:` from the Makefile)
+# Convenience targets
 # ---------------------------------------------------------------------------
 add_custom_target(run
     COMMAND my_app

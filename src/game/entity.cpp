@@ -1,4 +1,5 @@
 #include "entity.h"
+#include <iostream>
 
 Entity::Entity(uint32_t id, std::string tag) : id(id), tag(tag) {}
 
@@ -21,7 +22,7 @@ Component* Entity::GetComponent(std::string type) {
         return nullptr;
     }
 
-    return components.at(type);
+    return components[type];
 }
 
 void Entity::AttachComponent(Component* comp) {

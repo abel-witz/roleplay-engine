@@ -23,3 +23,9 @@ C_Texture::C_Texture(const std::string& path) : texturePath(path) {}
 const char* C_Texture::GetType() const {
     return "Texture";
 }
+
+C_RigidBody::C_RigidBody(const std::string& path) : physicsMeshPath(path) {};
+
+const char* C_RigidBody::GetType() const {
+    return "RigidBody";
+}

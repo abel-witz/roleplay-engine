@@ -5,11 +5,13 @@
 #include "../graphics/shader.h"
 #include "../input/input.h"
 #include "game_data.h"
+#include <box3d/box3d.h>
 
 class Game {
 private:
     Shader* shader;
     Scene* currentScene;
+    b3WorldId worldId;
 
 public:
     Game();

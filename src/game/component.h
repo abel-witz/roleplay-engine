@@ -3,6 +3,7 @@
 
 #include <string>
 #include "glm/glm.hpp"
+#include <box3d/box3d.h>
 
 class Component {
 public:
@@ -58,6 +59,22 @@ public:
 
     C_Camera(glm::vec3 pos = glm::vec3(0.0f), glm::vec3 dir = glm::vec3(0.0f, 0.0f, -1.0f), float fov = 45.0f);
     ~C_Camera() override = default;
+    const char* GetType() const override;
+    friend class Game;
+};
+
+class C_RigidBody : public Component {
+private:
+    bool instancied = false;
+    std::string oldPhysicsMeshPath;
+
+public:
+    b3BodyId bodyId;
+    std::string physicsMeshPath;
+    b3MotionLocks motionsLocks;
+
+    C_RigidBody(const std::string& path = "mesh");
+    ~C_RigidBody() override = default;
     const char* GetType() const override;
     friend class Game;
 };

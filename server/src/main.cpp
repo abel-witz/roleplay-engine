@@ -13,6 +13,8 @@ int main(void) {
     }
     atexit (enet_deinitialize);
 
+    game.InitializeServer();
+
     while (true) {
         game.Update();
     }

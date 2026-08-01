@@ -16,6 +16,13 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(box3d)
 
+FetchContent_Declare(
+    RmlUi
+    GIT_REPOSITORY https://github.com/mikke89/RmlUi.git
+    GIT_TAG 6.2
+)
+FetchContent_MakeAvailable(RmlUi)
+
 find_package(Threads REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(OpenGL REQUIRED)
@@ -34,6 +41,10 @@ file(GLOB APP_SOURCES
     "${CMAKE_SOURCE_DIR}/src/input/*.cpp"
     "${CMAKE_SOURCE_DIR}/src/graphics/*.cpp"
     "${CMAKE_SOURCE_DIR}/src/util/*.cpp"
+
+    # RmlUi GL3 backend
+    "${RmlUi_SOURCE_DIR}/Backends/RmlUi_Renderer_GL3.cpp"
+    "${RmlUi_SOURCE_DIR}/Backends/RmlUi_Platform_GLFW.cpp"
 )
 
 add_executable(my_app ${APP_SOURCES})
@@ -46,7 +57,7 @@ set_target_properties(my_app PROPERTIES OUTPUT_NAME app)
 # ---------------------------------------------------------------------------
 target_include_directories(my_app PRIVATE
     "${CMAKE_SOURCE_DIR}/include"
-    "${CMAKE_SOURCE_DIR}/include/box3d"
+    "${RmlUi_SOURCE_DIR}/Backends"
     ${ENET_INCLUDE_DIRS}
 )
 
@@ -62,7 +73,13 @@ target_link_libraries(my_app PRIVATE
     glfw
     OpenGL::GL
     Threads::Threads
+    RmlUi::RmlUi
     ${ENET_LIBRARIES}
+)
+
+# -- Custom OpenGL loader (glad)
+target_compile_definitions(my_app PRIVATE
+    RMLUI_GL3_CUSTOM_LOADER=<glad/glad.h>
 )
 
 # ---------------------------------------------------------------------------

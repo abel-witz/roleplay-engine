@@ -3,9 +3,12 @@
 #include "glm/gtc/matrix_transform.hpp"
 #include <glm/gtc/type_ptr.hpp>
 #include "../util/obj_loader.h"
+#include "../util/util.h"
 #include <iostream>
 
 Game::Game() {
+    parseConfigFile(port, slots, map);
+
     currentScene = new Scene();
     currentScene->data = &data;
     b3WorldDef worldDef = b3DefaultWorldDef();
@@ -14,10 +17,72 @@ Game::Game() {
 }
 
 Game::~Game() {
+    enet_host_destroy(server);
     delete currentScene;
 }
 
+void Game::InitializeServer() {
+    ENetAddress address;
+
+    address.host = ENET_HOST_ANY;
+    address.port = port;
+
+    server = enet_host_create(
+        &address,
+        slots,
+        2,
+        0,
+        0
+    );
+
+    if (server == NULL)
+    {
+        fprintf (stderr, "An error occurred while trying to create an ENet server host.\n");
+        exit (EXIT_FAILURE);
+    }
+
+    std::cout << "Server listening on: localhost:" << port << std::endl;
+}
+
 void Game::Update() {
+    ENetEvent event;
+ 
+    /* Wait up to 1000 milliseconds for an event. */
+    while (enet_host_service (server, &event, 0) > 0)
+    {
+        switch (event.type)
+        {
+        case ENET_EVENT_TYPE_CONNECT:
+            printf ("A new client connected from %x:%u.\n", 
+                    event.peer -> address.host,
+                    event.peer -> address.port);
+    
+            /* Store any relevant client information here. */
+            event.peer -> data = (void*)"Client information";
+    
+            break;
+    
+        case ENET_EVENT_TYPE_RECEIVE:
+            printf ("A packet of length %u containing %s was received from %s on channel %u.\n",
+                    event.packet -> dataLength,
+                    event.packet -> data,
+                    event.peer -> data,
+                    event.channelID);
+    
+            /* Clean up the packet now that we're done using it. */
+            enet_packet_destroy (event.packet);
+            
+            break;
+        
+        case ENET_EVENT_TYPE_DISCONNECT:
+            printf ("%s disconnected.\n", event.peer -> data);
+    
+            /* Reset the peer's client information. */
+    
+            event.peer -> data = NULL;
+        }
+    }
+
     if (currentScene) {
         currentScene->Update();
 

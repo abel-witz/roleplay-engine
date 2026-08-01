@@ -213,6 +213,80 @@ box3d/fast:
 	$(MAKE) $(MAKESILENT) -f _deps/box3d-build/src/CMakeFiles/box3d.dir/build.make _deps/box3d-build/src/CMakeFiles/box3d.dir/build
 .PHONY : box3d/fast
 
+#=============================================================================
+# Target rules for targets named rmlui_core
+
+# Build rule for target.
+rmlui_core: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rmlui_core
+.PHONY : rmlui_core
+
+# fast build rule for target.
+rmlui_core/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/rmlui-build/Source/Core/CMakeFiles/rmlui_core.dir/build.make _deps/rmlui-build/Source/Core/CMakeFiles/rmlui_core.dir/build
+.PHONY : rmlui_core/fast
+
+#=============================================================================
+# Target rules for targets named rmlui_debugger
+
+# Build rule for target.
+rmlui_debugger: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rmlui_debugger
+.PHONY : rmlui_debugger
+
+# fast build rule for target.
+rmlui_debugger/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/rmlui-build/Source/Debugger/CMakeFiles/rmlui_debugger.dir/build.make _deps/rmlui-build/Source/Debugger/CMakeFiles/rmlui_debugger.dir/build
+.PHONY : rmlui_debugger/fast
+
+_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.o: _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.o
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.o
+
+# target to build an object file
+_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.o
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.o
+
+_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.i: _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.i
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.i
+
+# target to preprocess a source file
+_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.i
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.i
+
+_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.s: _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.s
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.s
+
+# target to generate assembly for a file
+_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/_deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.s
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.cpp.s
+
+_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.o: _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.o
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.o
+
+# target to build an object file
+_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.o
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.o
+
+_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.i: _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.i
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.i
+
+# target to preprocess a source file
+_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.i
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.i
+
+_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.s: _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.s
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.s
+
+# target to generate assembly for a file
+_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/my_app.dir/build.make CMakeFiles/my_app.dir/_deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.s
+.PHONY : _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.cpp.s
+
 src/game/component.o: src/game/component.cpp.o
 .PHONY : src/game/component.o
 
@@ -541,6 +615,14 @@ help:
 	@echo "... run"
 	@echo "... box3d"
 	@echo "... my_app"
+	@echo "... rmlui_core"
+	@echo "... rmlui_debugger"
+	@echo "... _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.o"
+	@echo "... _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.i"
+	@echo "... _deps/rmlui-src/Backends/RmlUi_Platform_GLFW.s"
+	@echo "... _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.o"
+	@echo "... _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.i"
+	@echo "... _deps/rmlui-src/Backends/RmlUi_Renderer_GL3.s"
 	@echo "... src/game/component.o"
 	@echo "... src/game/component.i"
 	@echo "... src/game/component.s"

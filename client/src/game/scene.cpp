@@ -13,7 +13,7 @@ Scene::Scene() {
     map->AttachComponent(new C_RigidBody());
 
     Entity* localPlayer = entityManager.CreateEntity("Player");
-    localPlayer->AttachComponent(new C_Transform(glm::vec3(-82.0f, 15.0f, -55.0f)));
+    localPlayer->AttachComponent(new C_Transform(glm::vec3(0.0f, 0.0f, 0.0f)));
     localPlayer->AttachComponent(new C_Camera(glm::vec3(0.0f, 0.3f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f), 45.0f));
     C_RigidBody* rigidBody = new C_RigidBody("capsule");
     rigidBody->motionsLocks.angularX = true;
